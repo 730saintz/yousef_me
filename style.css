@@ -7,6 +7,11 @@
 
 body {
     font-family: 'Iosevka', monospace;
+    background-color: #3b4252;
+}
+
+a {
+    color: inherit;
 }
 
 
@@ -15,15 +20,78 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 30px;
-    background-color: #0d0d0d
+    padding: 30px 30px;
+    background: linear-gradient(#2e3440, #4c566a);
+    background-color: #4c566a
 
 }
 
 .nav-links{
     display: flex;
     gap: 20px;
+    font-size: 20px;
+    color: #e5e9f0;
+}
+
+.logo{
+    font-size: 25px;
+    color: #eceff4;
 }
 
 /* header */ 
 
+/* section 1 */
+
+.section1 {
+  width: 400px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+}
+
+.buttons{
+    margin-top: 25px;
+}
+
+.paragraph1{
+    margin-top: 25px;
+    color: #d8dee9;
+    font-size: 20px;
+}
+
+.header1{
+    font-size: 50px;
+    color: #81a1c1;
+}
+
+.buttons{
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 25px;
+}
+.btn, .email-p {
+  background-color: transparent; 
+  color:#81a1c1 ;
+  padding: 12px 24px;
+  border-radius: 4px;
+  border: 2px solid;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover{
+    color: #2e3440;
+    background-color: #81a1c1 ;
+    text-decoration: underline;
+}
+
+.email-p:hover{
+    color: #2e3440;
+    background-color: #81a1c1;
+    text-decoration: underline;
+}
