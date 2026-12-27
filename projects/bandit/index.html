@@ -54,7 +54,7 @@
         <div class="nav-links">
            <a href="../../about.html">about</a>
            <a href="../../md.html">md</a>
-           <a href="../../projects.html">md</a>
+           <a href="../../projects.html">projects</a>
         </div>
     </nav>
 	<h1>OverTheWire Bandit Write Up</h1>
@@ -185,7 +185,6 @@ ls
 	const headings = Array.from(document.querySelectorAll("h2"));
 	const tocLinks = [];
 
-	// Build TOC links automatically
 	headings.forEach((heading, i) => {
 		if (!heading.id) {
 			heading.id = `level-${i}`;
@@ -199,7 +198,6 @@ ls
 		tocLinks.push(a);
 	});
 
-	// Highlight current level and fade out passed levels on scroll
 	function updateTOC() {
 		let activeIndex = -1;
 
