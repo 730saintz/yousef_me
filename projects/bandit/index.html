@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>bandit</title>
+	<link rel="icon" type="image/x-icon" href="../images/cat_bandit.png">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka/700.css">
+	<style>
+		/* Basic styles for readability */
+		body {
+			font-family: Iosevka, sans-serif;
+			max-width: 800px;
+			margin: 2em auto;
+			padding: 0 1em;
+			line-height: 1.75;
+			color: #d8dee9;
+		}
+		h2 , h3{
+			color: #eceff4;
+			margin-top: 2.2em;
+			margin-bottom: 0.6em;
+		}
+		p {
+			margin-bottom: 1.2em;
+		}
+		pre {
+	background-color: #252a34; 
+	color: #88c0d0; 
+	padding: 1.2em 1.5em;
+	margin: 1.5em 0;
+	border-radius: 6px;
+	border: 1px solid #4c566a;
+	overflow-x: auto;
+}
+	code {
+		font-family: Iosevka, monospace;
+		font-size: 0.95em;
+	}
+	p code{
+		background-color: #2e3440;
+		color: #eceff4;
+		padding: 0.15em 0.4em;
+		border-radius: 4px;
+	}
+	
+	</style>
+</head>
+<body>
+	          <nav class="navbar">
+        <a href="../../index.html" class="logo">yousef.md</a>
+        <div class="nav-links">
+           <a href="../../about.html">about</a>
+           <a href="../../md.html">md</a>
+        </div>
+    </nav>
+
+	<h1 class="header1">OverTheWire Bandit Write Up</h1>
+	<h2>Level 0</h2>
+<p>This level requires you to use SSH to log in to the game.
+At first I tried to connect using the username and host (“ssh user@host”) however that did not work. After some research, I found the “-p” flag to be useful when you have a port number associated.</p>
+<pre><code>ssh -p [port] [user@host]
+</code></pre>
+<h2>Level 1</h2>
+<p>First i used the command “pwd” to check what directory I was in, seeing that I was in the home directory I used the command “ls” to list out the files in the home directory. The password is in a file called “readme” which was in the home directory. I used the “cat” command to display the contents of the “readme” file.</p>
+<h2>Level 2</h2>
+<p>I thought this was similar to the last one where you simply “cat” the file in the home directory, however the file name was a dashed line. After googling commands for “dashed filename” I learned adding a &lt; to represent stdin will work. “cat &lt; -”</p>
+<h2>Level 3</h2>
+<p>This level teaches you how to handle spaces in Linux filenames, there are 4 ways:</p>
+<ul>
+<li>quotes ‘cat “my document.txt”’</li>
+<li>backslashes cat my\ document.txt</li>
+<li>tab completion (start typing filename and press Tab) cat my (tab)</li>
+<li>using the relative path (what worked for this level because of the dashes)</li>
+</ul>
+<pre><code>cat ./--spaces \ in\ this\ filename--
+</code></pre>
+<h2>Level 4</h2>
+<p>The password is stored in a file called “inhere”. When you list the directories using “ls” nothing shows however, the inhere file is a hidden file. To see hidden files in Linux use the flag “-a” which shows all directories including the hidden ones.
+I personally use “ls -la” which is a long listing and shows hidden files.</p>
+<h2>Level 5</h2>
+<p>I was stuck on this level for the longest, I tried different commands, filtering out the MIME-type and researching operations on human-readable files. First I tried:</p>
+<ul>
+<li>“find /dir/to/search -type f | xargs file | grep text”
+However that did not let me cat the contents of the file. I knew the find command was needed for this to figure out which file the flag was in. After many stackoverflow pages and iterations of the find command this worked:</li>
+</ul>
+<pre><code class="language-find">  | xargs -0 -r grep -IlZ . \
+  | xargs -0 -r head -n 200
+</code></pre>
+<h2>Level 6</h2>
+<p>Similar to the last level I used the find command and specified what I needed, this required me to do more research on the find command, understand flags and know how to specify the type of file I am looking for. I know I am looking for a file in the inhere directory so I first used “find /home/bandit5/inhere -type f”. The level specifies it is a non-executable, I opened the man page for the find command and saw “-executable” is a flag I can use, I used the “!” operator to denote “not” executable. Another specification was the size of the file is 1033 bytes, using the “-size 1033c” flag, I found the flag. However I was not able to view the contents of the file, I did not have permission to “cat” the file. I tried using the “-exec cat {}” command which lets you cat the contents to another file, however I do not have permission to create new files. I found an alternative with “xargs cat”.</p>
+<pre><code> find /home/bandit5/inhere -type f ! -executable -size 1033c -print0 | xargs cat
+</code></pre>
+<h2>Level 7</h2>
+<p>I opened the man pages for the find command and looked for any parameters with user and group. I found “-user uname” “-group gname”, and the file is stored somewhere on the server so instead of searing the home directory, I used a “/” to denote the root directory of the server</p>
+<ul>
+<li>find / -type f -size 33c -group bandit6 -user bandit7 2&gt;/dev/null | xargs cat&quot;
+“2&gt;/dev/null” outputs any error messages to the null file in the dev directory which automatically discards any data written to it, the 2 is standard error (stderr) and the “&gt;” operator is for redirecting the output to a specified file.</li>
+</ul>
+<h2>Level 8</h2>
+<p>this level introduces the “grep” command. The password was next to the word “millionth” so I did a - grep “millionth” data.txt</p>
+<h2>Level 9</h2>
+<p>This level got me familiar with piping, the sort and uniq commands.</p>
+<pre><code>sort data.txt | uniq -u
+</code></pre>
+<h2>Level 10</h2>
+<p>I opened the man pages for grep and found -a, --text can process a binary file as if it were text</p>
+<pre><code>grep -a &quot;===&quot; data.txt
+</code></pre>
+<h2>Level 11</h2>
+<p>The string in the data.txt file was encoded. After a few google searches I found the “base64 --decode” command can be used on a string to decode the file.</p>
+<pre><code>echo {text} | base64 --decode
+</code></pre>
+<h2>Level 12</h2>
+<p>This string in the data.txt file was encoded using rot13. I found that the tr command can translate or delete characters and after some research the “tr ‘A-Za-z’ ‘N-ZA-Mn-za-m’” command can decipher a rot13 encoded string. I saved this as an alias as well</p>
+<h2>Level 13</h2>
+<p>I created a directory in the /tmp directory:</p>
+<pre><code>mkdir /tmp/randomdir123
+</code></pre>
+<pre><code>cp -r data.txt /tmp/randomdir123
+</code></pre>
+<pre><code>mv data.txt hexdump_data
+</code></pre>
+<p>Next I wanted to revert the hexdump and get the actual data, I found that the xxd command works with binary and hexdump. The “-r” flag can revert a hexdump file.</p>
+<pre><code>xxd -r hexdump_data compressed_data
+</code></pre>
+<p>Next we repeatedly decompress the “compressed_data” file.</p>
+<pre><code>mv compressed_data compressed_data.gz
+</code></pre>
+<pre><code>gzip -d compressed_data.gz
+</code></pre>
+<p>However, the file is not fully decompressed yet. Looking at the first bytes again:</p>
+<pre><code>xxd compressed_data
+</code></pre>
+<p>BZ (= ‘425a’) is the file signature for bzip and the next two bytes h (= ‘68’) indicate the version</p>
+<pre><code>bzip2 -d compressed_data.bz2
+ls
+</code></pre>
+<p>The file is still compressed <code>xxd</code> shows that is is <code>gzip</code> compressed so we repeat the process again.</p>
+<pre><code>mv compressed_data compressed_data.gz
+gzip -d compressed_data.gz
+cat compressed_data
+</code></pre>
+<p>using <code>xxd compressed_data | head</code> we can see “data5.bin” which is a file name which indicates we have a <code>tar</code> file.</p>
+<pre><code>mv compressed_data compressed_data.tar
+tar -xf compressed_data.tar
+ls
+</code></pre>
+<p>we see the <code>data5.bin</code> file. However, it is still compressed so we extract again.</p>
+<pre><code>tar -xf data5.bin
+ls
+</code></pre>
+<p>We see a data6.bin file and <code>xxd data6.bin</code> tells us it is <code>bzip2</code> compressed.</p>
+<pre><code>bzip -d data6.bin.bz2
+ls
+</code></pre>
+<p>Another <code>data8.bin</code> file so we extract.</p>
+<pre><code>tar -xf data8.bin
+ls
+</code></pre>
+<p><code>xxd data8.bin</code> shows us there is another <code>data9.bin</code> file, so we do another decompression.</p>
+<pre><code>mv data8.bin data8.gz
+gzip -d data8.gz
+ls
+</code></pre>
+<p>We finally see a <code>data8</code> file and with a <code>cat data8</code> we captured the flag!%</p>
+
+</body>
+</html>
