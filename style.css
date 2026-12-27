@@ -14,12 +14,23 @@ body {
     padding: 0 1em;
 }
 
-a {
-    color: inherit;
+nav a {
+	color: #88a4c2;
+	text-decoration: none;
+	padding: 0.35em 0.7em;
+	border-radius: 6px;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-a:hover { text-shadow: 0 0 5px #81a1c1; }
+nav a:hover {
+	background-color: rgba(255, 255, 255, 0.08);
+	color: #eceff4;
+}
 
+a {
+    text-decoration: none;
+    color: #eceff4;
+}
 
 /* Header */
 .navbar {
