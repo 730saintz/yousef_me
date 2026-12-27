@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka/400.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iosevka/700.css">
 	<style>
-		/* Basic styles for readability */
+		/* Basic styles for readability added from the md to html extension */
 		body {
 			font-family: Iosevka, sans-serif;
 			max-width: 800px;
@@ -54,10 +54,23 @@
         <div class="nav-links">
            <a href="../../about.html">about</a>
            <a href="../../md.html">md</a>
+           <a href="../../projects.html">md</a>
         </div>
     </nav>
+	<h1>OverTheWire Bandit Write Up</h1>
 
-	<h1 class="header1">OverTheWire Bandit Write Up</h1>
+<a href="https://github.com/730saintz/overthewire_write_up" target="_blank" rel="noopener noreferrer" class="github-btn">
+	<svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+		<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+	</svg>
+	View on GitHub
+</a>
+
+<aside class="toc-sidebar">
+	<div class="toc-title">Levels</div>
+	<ul id="toc-list"></ul>
+</aside>
+
 	<h2>Level 0</h2>
 <p>This level requires you to use SSH to log in to the game.
 At first I tried to connect using the username and host (“ssh user@host”) however that did not work. After some research, I found the “-p” flag to be useful when you have a port number associated.</p>
@@ -167,5 +180,48 @@ ls
 </code></pre>
 <p>We finally see a <code>data8</code> file and with a <code>cat data8</code> we captured the flag!%</p>
 
+<script>
+	const tocList = document.getElementById("toc-list");
+	const headings = Array.from(document.querySelectorAll("h2"));
+	const tocLinks = [];
+
+	// Build TOC links automatically
+	headings.forEach((heading, i) => {
+		if (!heading.id) {
+			heading.id = `level-${i}`;
+		}
+		const li = document.createElement("li");
+		const a = document.createElement("a");
+		a.href = `#${heading.id}`;
+		a.textContent = heading.textContent;
+		li.appendChild(a);
+		tocList.appendChild(li);
+		tocLinks.push(a);
+	});
+
+	// Highlight current level and fade out passed levels on scroll
+	function updateTOC() {
+		let activeIndex = -1;
+
+		headings.forEach((heading, i) => {
+			const rect = heading.getBoundingClientRect();
+			if (rect.top <= 140) {
+				activeIndex = i;
+			}
+		});
+
+		tocLinks.forEach((link, i) => {
+			link.classList.remove("active", "passed");
+			if (i < activeIndex) {
+				link.classList.add("passed");
+			} else if (i === activeIndex) {
+				link.classList.add("active");
+			}
+		});
+	}
+
+	window.addEventListener("scroll", updateTOC, { passive: true });
+	updateTOC();
+</script>
 </body>
 </html>
